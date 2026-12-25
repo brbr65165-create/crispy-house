@@ -2096,7 +2096,7 @@ async function syncMenu(){
     stateSig=sig;liveState=st||{};
     menu.forEach(m=>{
       const x=liveState[m.id]||{};
-      m.off=!!x.off;
+      m.off=!!x.off||(x.stock!==undefined&&x.stock!==null&&x.stock!==""&&Number(x.stock)<=0);
       if(m.sizes&&m.baseSizes){
         m.sizes=m.baseSizes.map(bs=>({
           l:bs.l,
