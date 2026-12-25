@@ -992,7 +992,17 @@ body.ur .step::after{left:auto;right:-50%}
   border-top:1px solid var(--line-soft);margin-top:10px;padding-top:10px;font-weight:800;
 }
 .ord-total span:last-child{color:var(--gold-light);font-size:1.05rem}
-.ord-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.ord-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ord-cancel-btn{
+  background:rgba(239,83,80,.1);border:1px solid rgba(239,83,80,.42);color:#FF8A8A;
+  padding:8px 14px;border-radius:99px;font-size:.78rem;font-weight:700;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .2s;
+}
+.ord-cancel-btn:hover{background:#E03030;border-color:#E03030;color:#fff}
+.ord-cancel-btn:disabled{opacity:.55;cursor:wait}
+.ord-cancel-hint{font-size:.72rem;color:var(--muted);margin-top:8px;text-align:center}
+.sp-refunded{background:rgba(240,192,64,.18);color:var(--gold-light)}
+.sp-voided{background:rgba(239,83,80,.18);color:#FF8A8A}
 .ord-cancel{color:#FF8080;font-weight:700;font-size:.84rem;margin:12px 0;padding:10px 12px;border-radius:10px;background:rgba(239,83,80,.08)}
 
 /* ── STAFF / KITCHEN DISPLAY ── */
@@ -1915,7 +1925,13 @@ const I18N={
     openMaps:"Open in Google Maps →",
     footDesc:"Serving Pattoki's finest golden broast, gourmet burgers, stuffer pizzas, and shakes. Come hungry, leave happy.",
     footExplore:"Explore",footContact:"Contact",footQuick:"Quick Actions",
-    orderAgain:"Order Again"
+    orderAgain:"Order Again",
+    cancelOrder:"Cancel Order",
+    cancelHint:"You can cancel until the kitchen starts preparing",
+    confirmCancel:"Cancel this order?",
+    tooLateCancel:"The kitchen already started preparing this order, so it can't be cancelled.",
+    orderCancelled:"Order cancelled.",
+    cancelledMsg:"This order was cancelled."
   },
   ur:{
     navFeatured:"مقبول",navMenu:"مینو",navAbout:"ہمارے بارے میں",navContact:"رابطہ",
@@ -1948,14 +1964,20 @@ const I18N={
     openMaps:"گوگل میپس میں کھولیں ←",
     footDesc:"پتوکی کا بہترین کرسپی بروسٹ، برگر، اسٹفر پیزا اور شیکس۔ بھوکے آئیں، خوش جائیں۔",
     footExplore:"دیکھیں",footContact:"رابطہ",footQuick:"فوری روابط",
-    orderAgain:"دوبارہ آرڈر کریں"
+    orderAgain:"دوبارہ آرڈر کریں",
+    cancelOrder:"آرڈر منسوخ کریں",
+    cancelHint:"کچن میں تیاری شروع ہونے سے پہلے آپ آرڈر منسوخ کر سکتے ہیں",
+    confirmCancel:"کیا آپ یہ آرڈر منسوخ کرنا چاہتے ہیں؟",
+    tooLateCancel:"کچن میں تیاری شروع ہو چکی ہے، اب یہ آرڈر منسوخ نہیں ہو سکتا۔",
+    orderCancelled:"آرڈر منسوخ کر دیا گیا۔",
+    cancelledMsg:"یہ آرڈر منسوخ کر دیا گیا ہے۔"
   }
 };
 const tr=k=>I18N[lang][k]||I18N.en[k]||k;
 const itemName=m=>lang==="ur"&&UR[m.id]?UR[m.id]:m.name;
 const STEPS=["new","preparing","ready","served"];
 const LBLS=()=>lang==="ur"?["موصول","تیار ہو رہا","تیار","پیش کر دیا"]:["Received","Preparing","Ready","Served"];
-const ST_LBL={new:"New",preparing:"Preparing",ready:"Ready",served:"Served",cancelled:"Cancelled"};
+const ST_LBL={new:"New",preparing:"Preparing",ready:"Ready",served:"Served",cancelled:"Cancelled",refunded:"Refunded",voided:"Voided"};
 
 function applyLang(){
   const isUr=lang==="ur";
@@ -2469,6 +2491,32 @@ function reorder(orderId){
   if(added){saveCart();updateCart();if(started)renderMenu();closeOrders();toggleCart();showToast("Items added to cart!");}
   else showToast("Those items are currently unavailable.");
 }
+async function cancelMyOrder(orderId,btn){
+  if(!confirm(tr("confirmCancel")))return;
+  if(btn){btn.disabled=true;btn.textContent="...";}
+  try{
+    // Re-check live status from Firebase before cancelling
+    const latest=await Store.get(orderId);
+    if(!latest){showToast("Order not found.");return pollMine();}
+    if(latest.status!=="new"){
+      const idx=myOrders.findIndex(x=>x.id===orderId);
+      if(idx>=0)myOrders[idx]=latest;
+      renderOrdBadge();renderOrders();
+      showToast(tr("tooLateCancel"));
+      return;
+    }
+    const now=Date.now();
+    await Store.patch(orderId,{status:"cancelled",updatedAt:now,refundReason:"Cancelled by customer"});
+    const idx=myOrders.findIndex(x=>x.id===orderId);
+    if(idx>=0){myOrders[idx].status="cancelled";myOrders[idx].updatedAt=now;myOrders[idx].refundReason="Cancelled by customer";}
+    prevStatus[orderId]="cancelled";
+    renderOrdBadge();renderOrders();
+    showToast(tr("orderCancelled"));
+  }catch(e){
+    showToast("Couldn't cancel. Please ask our staff.");
+    if(btn){btn.disabled=false;btn.textContent=tr("cancelOrder");}
+  }
+}
 function renderOrders(ok){
   const b=$("ordBody");
   if(!myOrders.length){
@@ -2478,6 +2526,7 @@ function renderOrders(ok){
   b.innerHTML=(ok?`<div class="ord-ok"><span>✓</span><span>${lang==="ur"?"آپ کا آرڈر کچن کو بھیج دیا گیا ہے! جلد آپ کی میز پر پیش کر دیا جائے گا۔":"Your order has been sent to the kitchen. Sit back — we'll bring it hot!"}</span></div>`:"")+myOrders.map(o=>{
     const idx=STEPS.indexOf(o.status);
     const time=new Date(o.createdAt).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+    const canCancel=o.status==="new";
     return `<div class="ord-card ${o.status==="ready"?"is-ready":""}">
       <div class="ord-top">
         <div>
@@ -2486,13 +2535,17 @@ function renderOrders(ok){
         </div>
         <span class="status-pill sp-${esc(o.status)}">${esc(ST_LBL[o.status]||o.status)}</span>
       </div>
-      ${o.status==="cancelled"
-        ?`<div class="ord-cancel">${lang==="ur"?"یہ آرڈر منسوخ کر دیا گیا ہے۔ برائے مہربانی عملے سے رابطہ کریں۔":"This order was cancelled. Please speak with our staff."}</div>`
+      ${o.status==="cancelled"||o.status==="refunded"||o.status==="voided"
+        ?`<div class="ord-cancel">${o.status==="cancelled"?tr("cancelledMsg"):(lang==="ur"?`یہ آرڈر ${ST_LBL[o.status]||o.status} کر دیا گیا ہے۔`:`This order was ${o.status}.`)}${o.refundReason?` <span style="font-weight:500;opacity:.85">(${esc(o.refundReason)})</span>`:""}</div>`
         :`<div class="steps">${LBLS().map((l,i)=>`<div class="step ${i<=idx?"done":""}">${l}</div>`).join("")}</div>`}
       <ul class="ord-items">${o.items.map(i=>`<li><span>${esc(i.qty)} × ${esc(i.name)}${i.sz?` <small style="color:var(--gold-light)">(${esc(i.sz)})</small>`:""}</span><span class="ltr">${money(i.price*i.qty)}</span></li>`).join("")}</ul>
       ${o.note?`<div class="ord-meta" style="margin-top:8px;color:var(--text-2)">Note: ${esc(o.note)}</div>`:""}
       <div class="ord-total"><span>${tr("total")}</span><span class="ltr">${money(o.total)}</span></div>
-      <div class="ord-actions"><button class="st-btn" onclick="reorder('${esc(o.id)}')">↻ ${tr("orderAgain")}</button></div>
+      ${canCancel?`<div class="ord-cancel-hint">${tr("cancelHint")}</div>`:""}
+      <div class="ord-actions">
+        ${canCancel?`<button class="ord-cancel-btn" onclick="cancelMyOrder('${esc(o.id)}',this)">✕ ${tr("cancelOrder")}</button>`:""}
+        <button class="st-btn" onclick="reorder('${esc(o.id)}')">↻ ${tr("orderAgain")}</button>
+      </div>
     </div>`;
   }).join("");
 }
