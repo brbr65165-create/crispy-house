@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <style>
 /* ══════════════════════════════════════════════════
    DESIGN SYSTEM — CRISPY HOUSE PATTOKI
@@ -1391,137 +1390,8 @@ body.ur .step::after{left:auto;right:-50%}
   <div class="loader-track"><div id="loaderBar"></div></div>
 </div>
 
-<!-- GATE -->
-<div id="gate" hidden>
-  <div class="gate-card">
-    <div class="logo gate-logo">
-      <span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.5.5-2.7 1.2-3.8C9.8 7.5 11 8 11 8s-.5-3.2 1-6z"/></svg></span>
-      CRISPY <span class="gold">HOUSE</span>
-    </div>
-
-    <div id="gateStep1">
-      <div class="gate-pill"><span class="live-dot"></span> Open Daily · Pattoki</div>
-      <h2>Welcome to Crispy House</h2>
-      <p class="gate-sub">Order fresh to your table, run the kitchen screen, or manage your restaurant.</p>
-      <div class="role-grid">
-        <button class="role role-primary" onclick="pickRole('customer')">
-          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 2v7a3 3 0 0 0 3 3v10M9 2v7a3 3 0 0 1-3 3M6 2v20M19 2c-2 2-3 5-3 8s1 4 3 4v8"/></svg></div>
-          <strong>I'm a Customer</strong>
-          <span>Explore the menu &amp; order fresh</span>
-        </button>
-        <button class="role" onclick="pickRole('staff')">
-          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 13h12v7H6zM7 13a5 5 0 1 1 10 0M9 9a3 3 0 0 1 6 0"/></svg></div>
-          <strong>I'm the Chef</strong>
-          <span>Live kitchen ticket display</span>
-        </button>
-        <button class="role" onclick="pickRole('admin')">
-          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-          <strong>I'm Admin</strong>
-          <span>Orders, sales, menu &amp; QR codes</span>
-        </button>
-      </div>
-      <div class="gate-foot-note">
-        <span>Opp. Educator School, Multan Rd, Pattoki</span>
-        <a href="tel:03055472929">0305-5472929</a>
-      </div>
-    </div>
-
-    <div id="gateStep2" hidden>
-      <button type="button" class="gate-back" onclick="gateBack()">← Back</button>
-      <h2>Scan your table's QR code</h2>
-      <p class="gate-sub">Dine-in table ordering is linked to your table QR code so the kitchen delivers to the exact right spot. You can also browse freely or order delivery on WhatsApp.</p>
-      <div class="gate-actions">
-        <button class="btn-gold" type="button" onclick="browseOnly()">Browse the Menu</button>
-        <a class="btn-wa" href="https://wa.me/923055472929?text=Assalam%20o%20Alaikum!%20I%20would%20like%20to%20place%20a%20delivery%20order." target="_blank" rel="noopener">Order Delivery on WhatsApp</a>
-      </div>
-    </div>
-
-    <form id="gateStep3" hidden onsubmit="submitPw(event)">
-      <button type="button" class="gate-back" onclick="gateBack()">← Back</button>
-      <h2 id="pwTitle">Chef login</h2>
-      <p class="gate-sub" id="pwSub">Enter your staff password to continue.</p>
-      <div class="pw-wrap">
-        <input class="gate-input" id="pwInput" type="password" placeholder="Enter password" autocomplete="off"/>
-        <button type="button" class="pw-eye" onclick="togglePw()" aria-label="Show or hide password">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
-        </button>
-      </div>
-      <div class="gate-err" id="pwErr"></div>
-      <div class="gate-actions">
-        <button class="btn-gold" id="pwSubmitBtn" type="submit">Open Kitchen Screen</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- STAFF / KITCHEN / ADMIN -->
-<div id="staffApp" hidden>
-  <header class="st-head">
-    <a class="logo" href="#" onclick="return false">
-      <span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2c1.5 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.5.5-2.7 1.2-3.8C9.8 7.5 11 8 11 8s-.5-3.2 1-6z"/></svg></span>
-      CRISPY <span class="gold">KITCHEN</span>
-    </a>
-    <div class="st-kpis">
-      <div class="st-kpi"><small>Active</small><strong id="stActive">0</strong></div>
-      <div class="st-kpi"><small>Today</small><strong id="stToday">0</strong></div>
-      <div class="st-kpi"><small>Sales</small><strong id="stRev">Rs. 0</strong></div>
-    </div>
-    <div class="adm-tabs" id="admTabs" hidden>
-      <button data-v="kitchen" onclick="admView('kitchen')">Kitchen</button>
-      <button data-v="orders" onclick="admView('orders')">Orders</button>
-      <button data-v="menu" onclick="admView('menu')">Menu</button>
-      <button data-v="qr" onclick="admView('qr')">QR Codes</button>
-    </div>
-    <div class="st-right">
-      <select class="paper-sel" id="paperSel" onchange="setPaperSize(this.value)" title="Thermal printer paper width">
-        <option value="80">80mm Thermal</option>
-        <option value="58">58mm Thermal</option>
-      </select>
-      <button class="st-btn active" id="soundBtn" onclick="toggleSound()" title="Toggle order chime">🔔 Sound On</button>
-      <button class="st-btn" onclick="testBeep()" title="Test chime">Test</button>
-      <div class="st-sync"><span class="dot" id="syncDot"></span><span id="syncTxt">Connecting</span></div>
-      <button class="st-btn st-btn-danger" onclick="switchRole()">Log out</button>
-    </div>
-  </header>
-
-  <div class="st-banner" id="demoBanner" hidden>Test mode: orders are saved only on this device. Add your Firebase URL in CONFIG for live cross-device orders.</div>
-
-  <div class="adm" id="admOrders" hidden></div>
-  <div class="adm" id="admMenu" hidden></div>
-  <div class="adm" id="admQR" hidden></div>
-
-  <div id="kWrap">
-    <div class="k-bar">
-      <div class="k-filters">
-        <input class="k-search" id="kSearch" type="search" placeholder="Filter table or #..." oninput="renderStaff()"/>
-        <button class="st-btn active" data-kp="all" onclick="setKPay('all',this)">All</button>
-        <button class="st-btn" data-kp="Cash" onclick="setKPay('Cash',this)">Cash</button>
-        <button class="st-btn" data-kp="Card" onclick="setKPay('Card',this)">Card</button>
-        <button class="st-btn" data-kp="JazzCash / Easypaisa" onclick="setKPay('JazzCash / Easypaisa',this)">Wallet</button>
-      </div>
-      <button class="st-btn" id="servedToggle" onclick="toggleServedHistory()">Show Served Today</button>
-    </div>
-
-    <div class="board" id="kBoard">
-      <section class="col col-new">
-        <div class="col-head"><h3><span class="col-dot"></span> New</h3><span class="col-cnt" id="cnt-new">0</span></div>
-        <div class="list" id="list-new"></div>
-      </section>
-      <section class="col col-prep">
-        <div class="col-head"><h3><span class="col-dot"></span> Preparing</h3><span class="col-cnt" id="cnt-preparing">0</span></div>
-        <div class="list" id="list-preparing"></div>
-      </section>
-      <section class="col col-ready">
-        <div class="col-head"><h3><span class="col-dot"></span> Ready to Serve</h3><span class="col-cnt" id="cnt-ready">0</span></div>
-        <div class="list" id="list-ready"></div>
-      </section>
-    </div>
-    <div class="served-box" id="servedBox" hidden></div>
-  </div>
-</div>
-
 <!-- CUSTOMER SITE -->
-<div id="site" hidden>
+<div id="site">
 
   <!-- NAV -->
   <nav class="nav" id="navbar">
@@ -1562,7 +1432,6 @@ body.ur .step::after{left:auto;right:-50%}
     <a href="#contact" onclick="toggleMob()" data-t="navContact">Contact</a>
     <a href="#" onclick="openOrders();toggleMob();return false" data-t="myOrders">My Orders</a>
     <a href="#" onclick="toggleCart();toggleMob();return false" data-t="yourOrder">Your Order</a>
-    <a href="#" onclick="switchRole();toggleMob();return false" style="font-size:1rem;color:var(--muted)" data-t="switchRole">Switch role</a>
   </div>
 
   <!-- HERO -->
@@ -1807,7 +1676,6 @@ body.ur .step::after{left:auto;right:-50%}
           <ul>
             <li><a href="#" onclick="openOrders();return false" data-t="myOrders">My Orders</a></li>
             <li><a href="#" onclick="toggleLang();return false" id="footLangLink">اردو میں دیکھیں</a></li>
-            <li><a href="#" onclick="switchRole();return false" data-t="switchRole">Switch role</a></li>
           </ul>
         </div>
       </div>
@@ -1877,15 +1745,12 @@ body.ur .step::after{left:auto;right:-50%}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div id="thermalReceipt" aria-hidden="true"></div>
 
 <script>
 // ══════════════════════════════════════════════════
 // SETTINGS (preserved so existing QR codes & Firebase keep working)
 // ══════════════════════════════════════════════════
 const CONFIG={
-  staffPassword:"crispy123",    // CHEF password (kitchen screen) - change this!
-  adminPassword:"admin123",     // ADMIN password (orders, menu, QR codes) - change this!
   tables:30,                    // number of tables
   tableSecret:"change-this-secret-123", // private word used for table QR codes
   firebaseUrl:"https://crispy-house-b5ce2-default-rtdb.firebaseio.com",
@@ -2022,7 +1887,7 @@ const I18N={
   en:{
     navFeatured:"Popular",navMenu:"Menu",navAbout:"About",navContact:"Contact",
     myOrders:"My Orders",yourOrder:"Your Order",orders:"Orders",cart:"Cart",table:"Table",
-    browseOnly:"Browse only",switchRole:"Switch role",
+    browseOnly:"Browse only",
     heroEye:"Open Daily · Multan Road, Pattoki",
     heroSub:"Where Every Bite Tells a Story",
     heroDesc:"From juicy Injected Broast and glazed Korean Wings to double smash burgers, Kababish stuffer pizzas and thick Oreo shakes — crafted fresh to order and served piping hot.",
@@ -2055,7 +1920,7 @@ const I18N={
   ur:{
     navFeatured:"مقبول",navMenu:"مینو",navAbout:"ہمارے بارے میں",navContact:"رابطہ",
     myOrders:"میرے آرڈرز",yourOrder:"آپ کا آرڈر",orders:"آرڈرز",cart:"کارٹ",table:"میز",
-    browseOnly:"صرف مینو",switchRole:"کردار بدلیں",
+    browseOnly:"صرف مینو",
     heroEye:"روزانہ کھلا · ملتان روڈ، پتوکی",
     heroSub:"جہاں ہر نوالہ ایک کہانی سناتا ہے",
     heroDesc:"جوسی انجیکٹڈ بروسٹ اور کورین ونگز سے لے کر ڈبل اسمیش برگر، کبابش اسٹفر پیزا اور گاڑھے اوریو شیکس تک — سب کچھ تازہ تیار کر کے گرم گرم پیش کیا جاتا ہے۔",
@@ -2154,79 +2019,28 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 
 // ══════════════════════════════════════════════════
-// STATE
+// STATE (Customer-Only QR Menu)
 // ══════════════════════════════════════════════════
-let table=null,pwRole="staff",started=false;
+let table=null,started=false;
 let curF="all",searchQ="",sortMode="default";
-let selectedSizes={}; // { [itemId]: sizeIndex }
+let selectedSizes={};
 let cart=lsJ("ch_cart",[]);if(!Array.isArray(cart))cart=[];
 let payMethod="Cash";
-let staffTimer=null,custTimer=null,ageTimer=null;
-let orders=[],known=new Set(),firstLoad=true,actx=null;
-let soundOn=localStorage.getItem("ch_sound")!=="0";
-let kPayFilter="all",showServed=false;
-let admTab="kitchen",admStatusFilter="all",admDateFilter="today",admSearchQ="";
-let admMenuSearch="",admMenuCat="all",qrMode="grid";
+let custTimer=null;
 let stateSig="",liveState={};
 let myOrders=[],prevStatus={},placing=false;
 
-// ══════════════════════════════════════════════════
-// GATE & AUTH
-// ══════════════════════════════════════════════════
-function gateStep(n){
-  [1,2,3].forEach(i=>$("gateStep"+i).hidden=i!==n);
-  $("pwErr").textContent="";
-  if(n===3)setTimeout(()=>$("pwInput").focus(),60);
-}
-function showGate(){
-  $("site").hidden=true;$("staffApp").hidden=true;
-  document.body.classList.remove("staff");
-  $("gate").hidden=false;gateStep(1);
-}
-function gateBack(){gateStep(1);}
-function closeGate(){$("gate").hidden=true;}
-function pickRole(r){
-  if(r==="staff"||r==="admin"){
-    pwRole=r;
-    $("pwTitle").textContent=r==="admin"?"Admin Login":"Chef Login";
-    $("pwSub").textContent=r==="admin"?"Enter the admin password to manage orders, menu & QR codes.":"Enter the kitchen password to view live tickets.";
-    $("pwSubmitBtn").textContent=r==="admin"?"Open Admin Panel":"Open Kitchen Screen";
-    return gateStep(3);
-  }
-  if(validTable(urlTable)&&urlKey===tableKey(urlTable)){
-    table=urlTable;ssSet("ch_table",table);ssSet("ch_k",urlKey);return enterCustomer();
-  }
-  gateStep(2);
-}
-function togglePw(){const i=$("pwInput");i.type=i.type==="password"?"text":"password";}
 function openTableGate(){
-  showToast(table?`Ordering for Table ${table} (QR verified)`:(lang==="ur"?"آرڈر کے لیے میز کا کیو آر کوڈ اسکین کریں":"Scan your table's QR code to order dine-in"));
-}
-function browseOnly(){table=null;ssSet("ch_table",null);ssSet("ch_k",null);enterCustomer();}
-let pwFails=0,pwLock=0;
-function submitPw(e){
-  e.preventDefault();
-  if(Date.now()<pwLock){$("pwErr").textContent="Too many tries. Wait a few seconds.";return;}
-  if($("pwInput").value===(pwRole==="admin"?CONFIG.adminPassword:CONFIG.staffPassword)){
-    pwFails=0;$("pwInput").value="";ssSet("ch_role",pwRole);enterStaff();return;
-  }
-  if(++pwFails>=5){pwLock=Date.now()+30000;pwFails=0;}
-  $("pwErr").textContent="Incorrect password. Please try again.";
-  const c=$("pwInput");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");
-}
-function switchRole(){
-  clearInterval(staffTimer);clearInterval(custTimer);clearInterval(ageTimer);
-  ssSet("ch_role",null);ssSet("ch_table",null);table=null;
-  closeCart();closeOrders();closeQuickView();
-  document.title="Crispy House Pattoki — Crispy. Golden. Delicious.";
-  showGate();
+  showToast(table?`Ordering for Table ${table} (QR verified)`:(lang==="ur"?"آرڈر کے لیے میز کا کیو آر کوڈ اسکین کریں":"Scan your table\x27s QR code to order dine-in"));
 }
 function boot(){
-  if(["staff","admin"].includes(ssGet("ch_role")))return enterStaff();
-  if(validTable(urlTable)&&urlKey===tableKey(urlTable)){table=urlTable;ssSet("ch_table",table);ssSet("ch_k",urlKey);return enterCustomer();}
-  const t=parseInt(ssGet("ch_table"),10);
-  if(validTable(t)&&ssGet("ch_k")===tableKey(t)){table=t;return enterCustomer();}
-  showGate();
+  if(validTable(urlTable)&&urlKey===tableKey(urlTable)){
+    table=urlTable;ssSet("ch_table",table);ssSet("ch_k",urlKey);
+  }else{
+    const t=parseInt(ssGet("ch_table"),10);
+    if(validTable(t)&&ssGet("ch_k")===tableKey(t))table=t;
+  }
+  enterCustomer();
 }
 
 // ══════════════════════════════════════════════════
@@ -2242,9 +2056,7 @@ function updateTableLabels(){
   $("waCartBtn").hidden=!!table;
 }
 function enterCustomer(){
-  ssSet("ch_role","customer");closeGate();
-  $("staffApp").hidden=true;$("site").hidden=false;
-  document.body.classList.remove("staff");
+  $("site").hidden=false;
   updateTableLabels();
   initAll();applyLang();updateCart();
   pollMine();clearInterval(custTimer);custTimer=setInterval(pollMine,5000);
@@ -2684,445 +2496,6 @@ function renderOrders(ok){
     </div>`;
   }).join("");
 }
-
-// ══════════════════════════════════════════════════
-// STAFF / KITCHEN DISPLAY SYSTEM
-// ══════════════════════════════════════════════════
-function enterStaff(){
-  $("admTabs").hidden=ssGet("ch_role")!=="admin";
-  admView("kitchen");
-  closeGate();$("site").hidden=true;$("staffApp").hidden=false;
-  document.body.classList.add("staff");
-  $("demoBanner").hidden=CLOUD;
-  firstLoad=true;known=new Set();
-  updateSoundBtn();initPaperSel();
-  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();}catch(e){}
-  staffTick();
-  clearInterval(staffTimer);staffTimer=setInterval(staffTick,3000);
-  clearInterval(ageTimer);ageTimer=setInterval(()=>{if(!$("staffApp").hidden&&admTab==="kitchen")renderStaff();},15000);
-}
-document.addEventListener("pointerdown",()=>{if(actx&&actx.state==="suspended")actx.resume();});
-function updateSoundBtn(){
-  const b=$("soundBtn");
-  b.textContent=soundOn?"🔔 Sound On":"🔕 Muted";
-  b.classList.toggle("active",soundOn);
-}
-function toggleSound(){
-  soundOn=!soundOn;try{localStorage.setItem("ch_sound",soundOn?"1":"0")}catch(e){}
-  updateSoundBtn();if(soundOn)beep();
-}
-function testBeep(){
-  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();}catch(e){}
-  beep(true);showToast("Chime test");
-}
-function beep(force){
-  if((!soundOn&&!force)||!actx)return;
-  [880,1175,1319].forEach((f,i)=>{
-    const o=actx.createOscillator(),g=actx.createGain();
-    o.type="triangle";o.frequency.value=f;o.connect(g);g.connect(actx.destination);
-    const t=actx.currentTime+i*.16;
-    g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.28);
-    o.start(t);o.stop(t+.3);
-  });
-}
-async function staffTick(){
-  try{
-    orders=Object.values(await Store.all()).filter(o=>o&&o.id&&Array.isArray(o.items));
-    $("syncDot").classList.remove("off");$("syncTxt").textContent=CLOUD?"Live":"Test mode";
-    const fresh=orders.filter(o=>!known.has(o.id)&&o.status==="new");
-    orders.forEach(o=>known.add(o.id));
-    if(!firstLoad&&fresh.length){beep();showToast(`🔔 New order: Table ${fresh[0].table}`);}
-    firstLoad=false;renderStaff();
-    if(admTab==="orders")renderAdmOrders();
-  }catch(e){$("syncDot").classList.add("off");$("syncTxt").textContent="Offline";}
-}
-function setKPay(p,btn){
-  kPayFilter=p;
-  document.querySelectorAll("[data-kp]").forEach(b=>b.classList.toggle("active",b===btn));
-  renderStaff();
-}
-function toggleServedHistory(){
-  showServed=!showServed;
-  $("servedToggle").textContent=showServed?"Hide Served Today":"Show Served Today";
-  $("servedToggle").classList.toggle("active",showServed);
-  $("servedBox").hidden=!showServed;
-  renderStaff();
-}
-function ageInfo(o){
-  const m=Math.max(0,Math.floor((Date.now()-o.createdAt)/6e4));
-  return{m,txt:m<1?"Just now":`${m} min`,cls:m>=20?"late":m>=10?"warn":""};
-}
-function renderStaff(){
-  const act=["new","preparing","ready"];
-  const start=new Date().setHours(0,0,0,0);
-  const q=($("kSearch").value||"").trim().toLowerCase();
-
-  let filtered=orders.filter(o=>act.includes(o.status)).sort((a,b)=>a.createdAt-b.createdAt);
-  if(kPayFilter!=="all")filtered=filtered.filter(o=>(o.pay||"Cash")===kPayFilter);
-  if(q)filtered=filtered.filter(o=>String(o.table).includes(q)||String(o.no).toLowerCase().includes(q));
-
-  act.forEach(st=>{
-    const l=filtered.filter(o=>o.status===st);
-    $("cnt-"+st).textContent=l.length;
-    $("list-"+st).innerHTML=l.length?l.map(ticket).join(""):'<div class="empty">No orders here</div>';
-  });
-
-  const allActive=orders.filter(o=>act.includes(o.status));
-  const today=orders.filter(o=>o.createdAt>=start&&o.status!=="cancelled");
-  $("stActive").textContent=allActive.length;
-  $("stToday").textContent=today.length;
-  $("stRev").textContent=money(today.reduce((t,o)=>t+(Number(o.total)||0),0));
-  const newCnt=allActive.filter(o=>o.status==="new").length;
-  document.title=(newCnt?`(${newCnt}) `:"")+"Kitchen · Crispy House";
-
-  if(showServed){
-    const served=orders.filter(o=>o.createdAt>=start&&o.status==="served").sort((a,b)=>(b.updatedAt||b.createdAt)-(a.updatedAt||a.createdAt));
-    $("servedBox").innerHTML=`<h4>Served Today (${served.length})</h4>`+(served.length
-      ?`<div class="served-grid">${served.slice(0,24).map(o=>`<div class="served-mini">
-          <div style="display:flex;justify-content:space-between;margin-bottom:4px"><strong>Table ${esc(o.table)}</strong><span>#${esc(o.no)}</span></div>
-          <div>${o.items.map(i=>`${esc(i.qty)}× ${esc(i.name)}`).join(", ")}</div>
-          <div style="margin-top:6px;color:var(--gold-light);font-weight:700;display:flex;justify-content:space-between;align-items:center"><span>${esc(o.pay||"Cash")}</span><span>${money(o.total)}</span></div>
-          <button class="t-print-btn" style="width:100%;margin-top:8px;padding:5px 8px;font-size:.72rem" data-print="${esc(o.id)}">🖨 Print Receipt</button>
-        </div>`).join("")}</div>`
-      :'<p style="color:var(--muted);font-size:.84rem">No orders served yet today.</p>');
-  }
-}
-function ticket(o){
-  const a=ageInfo(o);
-  const next={new:["Start Preparing","preparing"],preparing:["Mark Ready","ready"],ready:["Mark Served","served"]}[o.status];
-  const prev={preparing:"new",ready:"preparing"}[o.status];
-  return `<article class="ticket s-${esc(o.status)} ${a.m>=20?"is-late":""}">
-    <div class="t-top">
-      <div>
-        <div class="t-table">Table ${esc(o.table)}</div>
-        <div class="t-sub"><span>#${esc(o.no)}</span><span class="pay-chip">${esc(o.pay||"Cash")}</span></div>
-      </div>
-      <span class="t-age ${a.cls}">${a.txt}</span>
-    </div>
-    <ul class="t-items">
-      ${o.items.map(i=>`<li><span class="t-qty">${esc(i.qty)}×</span><span>${esc(i.name)}${i.sz?` <i>(${esc(i.sz)})</i>`:""}</span></li>`).join("")}
-    </ul>
-    ${o.note?`<div class="t-note">⚠ ${esc(o.note)}</div>`:""}
-    <div class="t-total"><span>Total</span><strong class="ltr">${money(o.total)}</strong></div>
-    <div class="t-act">
-      ${prev?`<button class="st-btn" data-id="${esc(o.id)}" data-to="${prev}" title="Move back">←</button>`:""}
-      <button class="btn-gold" data-id="${esc(o.id)}" data-to="${next[1]}">${next[0]}</button>
-      ${o.status==="new"?`<button class="st-btn st-btn-danger" data-id="${esc(o.id)}" data-to="cancelled">Cancel</button>`:""}
-    </div>
-    <div class="t-act-row">
-      <button class="t-print-btn" style="flex:1" data-print="${esc(o.id)}" title="Print thermal receipt">🖨 Print Receipt</button>
-    </div>
-  </article>`;
-}
-
-// ── THERMAL PRINTER RECEIPT ──
-let paperSize=localStorage.getItem("ch_paper")||"80";
-function setPaperSize(sz){
-  paperSize=(sz==="58")?"58":"80";
-  try{localStorage.setItem("ch_paper",paperSize);}catch(e){}
-  showToast(`Thermal paper set to ${paperSize}mm`);
-}
-function initPaperSel(){
-  const sel=$("paperSel");if(sel)sel.value=paperSize;
-}
-function printReceipt(orderId){
-  const o=orders.find(x=>x.id===orderId);
-  if(!o)return showToast("Order not found");
-  const dt=new Date(o.createdAt);
-  const dateStr=dt.toLocaleDateString([],{day:"2-digit",month:"short",year:"numeric"});
-  const timeStr=dt.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
-  const box=$("thermalReceipt");
-  box.innerHTML=`
-    <div class="rcpt-center">
-      <div class="rcpt-brand">CRISPY HOUSE</div>
-      <div class="rcpt-sub">Opposite Educator School<br>Multan Road, Pattoki<br>0305-5472929 | 0305-5462929</div>
-    </div>
-    <hr class="rcpt-hr-solid"/>
-    <div class="rcpt-meta">
-      <div class="rcpt-row"><span><strong>Order #:</strong> ${esc(o.no)}</span><span><strong>Table:</strong> ${esc(o.table)}</span></div>
-      <div class="rcpt-row"><span>${dateStr}</span><span>${timeStr}</span></div>
-      <div class="rcpt-row"><span><strong>Payment:</strong> ${esc(o.pay||"Cash")}</span><span><strong>Status:</strong> ${esc((ST_LBL[o.status]||o.status).toUpperCase())}</span></div>
-    </div>
-    <hr class="rcpt-hr"/>
-    <table class="rcpt-tbl">
-      <thead><tr><th>QTY</th><th>ITEM</th><th class="r">AMT</th></tr></thead>
-      <tbody>
-        ${o.items.map(i=>`<tr>
-          <td class="q">${esc(i.qty)}x</td>
-          <td>${esc(i.name)}${i.sz?`<span class="rcpt-sz">(${esc(i.sz)})</span>`:""}</td>
-          <td class="r">${(Number(i.price)*Number(i.qty)).toLocaleString()}</td>
-        </tr>`).join("")}
-      </tbody>
-    </table>
-    ${o.note?`<div class="rcpt-note">NOTE: ${esc(o.note)}</div>`:""}
-    <hr class="rcpt-hr"/>
-    <div class="rcpt-row"><span>Subtotal</span><span>${money(o.total)}</span></div>
-    <div class="rcpt-row"><span>Delivery</span><span>FREE</span></div>
-    <hr class="rcpt-hr-solid"/>
-    <div class="rcpt-row rcpt-total"><span>TOTAL</span><span>${money(o.total)}</span></div>
-    <hr class="rcpt-hr"/>
-    <div class="rcpt-center rcpt-foot">
-      <strong>Thank you for dining with us!</strong><br>
-      Come hungry, leave happy.<br>
-      <span style="font-size:9.5px">Crispy House Pattoki</span>
-    </div>
-    <div class="rcpt-cut"></div>`;
-
-  // Inject dynamic @page size for clean thermal roll printing
-  let pg=$("thermalPageStyle");
-  if(!pg){pg=document.createElement("style");pg.id="thermalPageStyle";document.head.appendChild(pg);}
-  const mm=paperSize==="58"?"58mm":"80mm";
-  pg.textContent=`@media print{@page{size:${mm} auto;margin:0}}`;
-
-  document.body.classList.remove("paper-80","paper-58");
-  document.body.classList.add("printing-receipt","paper-"+paperSize);
-
-  const cleanup=()=>{
-    document.body.classList.remove("printing-receipt","paper-80","paper-58");
-    if(pg)pg.textContent="";
-  };
-  window.addEventListener("afterprint",cleanup,{once:true});
-  setTimeout(()=>{window.print();},80);
-}
-document.addEventListener("click",e=>{
-  const p=e.target.closest("[data-print]");
-  if(p)printReceipt(p.dataset.print);
-});
-document.addEventListener("click",async e=>{
-  const b=e.target.closest("[data-to]");if(!b)return;
-  const id=b.dataset.id,to=b.dataset.to,o=orders.find(x=>x.id===id);if(!o)return;
-  if(to==="cancelled"&&!confirm(`Cancel the order for Table ${o.table} (#${o.no})?`))return;
-  o.status=to;o.updatedAt=Date.now();renderStaff();
-  try{await Store.patch(id,{status:to,updatedAt:o.updatedAt});}
-  catch(err){showToast("Couldn't update. Retrying...");staffTick();}
-});
-
-// ══════════════════════════════════════════════════
-// ADMIN PANEL (Analytics + CSV + Editable Sizes + Branded QR)
-// ══════════════════════════════════════════════════
-function admView(v){
-  admTab=v;
-  $("kWrap").hidden=v!=="kitchen";
-  ["Orders","Menu","QR"].forEach(n=>$("adm"+n).hidden=v!==n.toLowerCase());
-  document.querySelectorAll("#admTabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
-  if(v==="orders")renderAdmOrders();
-  if(v==="menu")renderAdmMenu();
-  if(v==="qr")renderAdmQR();
-}
-function renderAdmOrders(){
-  const start=new Date().setHours(0,0,0,0);
-  const validToday=orders.filter(o=>o.createdAt>=start&&o.status!=="cancelled");
-  const cancelledToday=orders.filter(o=>o.createdAt>=start&&o.status==="cancelled").length;
-  const revToday=validToday.reduce((s,o)=>s+(Number(o.total)||0),0);
-  const avgToday=validToday.length?Math.round(revToday/validToday.length):0;
-
-  const tally={},payBreak={Cash:0,Card:0,"JazzCash / Easypaisa":0};
-  validToday.forEach(o=>{
-    const p=o.pay||"Cash";payBreak[p]=(payBreak[p]||0)+(Number(o.total)||0);
-    o.items.forEach(i=>tally[i.name]=(tally[i.name]||0)+Number(i.qty));
-  });
-  const top=Object.entries(tally).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  const maxQ=top[0]?top[0][1]:1;
-
-  let list=[...orders].sort((a,b)=>b.createdAt-a.createdAt);
-  if(admDateFilter==="today")list=list.filter(o=>o.createdAt>=start);
-  if(admStatusFilter==="active")list=list.filter(o=>["new","preparing","ready"].includes(o.status));
-  else if(admStatusFilter!=="all")list=list.filter(o=>o.status===admStatusFilter);
-  if(admSearchQ){
-    const q=admSearchQ.toLowerCase();
-    list=list.filter(o=>String(o.no).toLowerCase().includes(q)||String(o.table).includes(q)||o.items.some(i=>i.name.toLowerCase().includes(q)));
-  }
-
-  $("admOrders").innerHTML=`
-    <div class="adm-kpis">
-      <div class="adm-kpi"><small>Today's Orders</small><strong>${validToday.length}</strong><span>Excluding cancelled</span></div>
-      <div class="adm-kpi"><small>Today's Revenue</small><strong class="ltr">${money(revToday)}</strong><span>Dine-in sales</span></div>
-      <div class="adm-kpi"><small>Avg Order Value</small><strong class="ltr">${money(avgToday)}</strong><span>Per completed ticket</span></div>
-      <div class="adm-kpi"><small>Cancelled Today</small><strong style="color:${cancelledToday?"#FF8080":"var(--text)"}">${cancelledToday}</strong><span>Orders cancelled</span></div>
-    </div>
-
-    <div class="adm-grid-2">
-      <div class="adm-panel">
-        <h3>Best Sellers Today</h3>
-        ${top.length?top.map(([n,q])=>`<div class="bar-row">
-          <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(n)}</span>
-          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((q/maxQ)*100)}%"></div></div>
-          <strong style="color:var(--gold-light)">${q}</strong>
-        </div>`).join(""):'<p style="color:var(--muted);font-size:.86rem">No sales recorded yet today.</p>'}
-      </div>
-      <div class="adm-panel">
-        <h3>Payment Breakdown (Today)</h3>
-        ${Object.entries(payBreak).map(([k,v])=>`<div class="pay-break-row"><span>${esc(k)}</span><strong class="ltr">${money(v)}</strong></div>`).join("")}
-      </div>
-    </div>
-
-    <div class="adm-h">
-      <div class="adm-h-left">
-        <span>All Orders <small>(${list.length})</small></span>
-        <input class="k-search" placeholder="Search #, table, item..." value="${esc(admSearchQ)}" oninput="admSearchQ=this.value;renderAdmOrders()" style="width:200px"/>
-        <select class="sort-sel" style="padding:7px 12px;font-size:.78rem" onchange="admDateFilter=this.value;renderAdmOrders()">
-          <option value="today" ${admDateFilter==="today"?"selected":""}>Today</option>
-          <option value="all" ${admDateFilter==="all"?"selected":""}>All Time</option>
-        </select>
-        <select class="sort-sel" style="padding:7px 12px;font-size:.78rem" onchange="admStatusFilter=this.value;renderAdmOrders()">
-          <option value="all" ${admStatusFilter==="all"?"selected":""}>All Status</option>
-          <option value="active" ${admStatusFilter==="active"?"selected":""}>Active</option>
-          <option value="served" ${admStatusFilter==="served"?"selected":""}>Served</option>
-          <option value="cancelled" ${admStatusFilter==="cancelled"?"selected":""}>Cancelled</option>
-        </select>
-      </div>
-      <div class="adm-h-right">
-        <button class="st-btn" onclick="exportOrdersCSV()">⬇ Export CSV</button>
-        <button class="st-btn st-btn-danger" data-clear="1">Delete Served &amp; Cancelled</button>
-      </div>
-    </div>
-
-    <div class="adm-wrap">
-      <table class="adm-tbl">
-        <tr><th>#</th><th>Table</th><th>Time</th><th>Items</th><th>Payment</th><th>Total</th><th>Status</th><th></th></tr>
-        ${list.length?list.map(o=>`<tr>
-          <td><strong>${esc(o.no)}</strong></td>
-          <td>Table ${esc(o.table)}</td>
-          <td>${new Date(o.createdAt).toLocaleString([],{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}</td>
-          <td>${o.items.map(i=>`${esc(i.qty)}× ${esc(i.name)}${i.sz?` (${esc(i.sz)})`:""}`).join(", ")}${o.note?`<br><small style="color:var(--gold-light)">Note: ${esc(o.note)}</small>`:""}</td>
-          <td><span class="pay-chip">${esc(o.pay||"Cash")}</span></td>
-          <td><strong class="ltr" style="color:var(--gold-light)">${money(o.total)}</strong></td>
-          <td><span class="status-pill sp-${esc(o.status)}">${esc(ST_LBL[o.status]||o.status)}</span></td>
-          <td style="white-space:nowrap">
-            <button class="t-print-btn" style="padding:6px 10px;margin-right:4px" data-print="${esc(o.id)}" title="Print thermal receipt">🖨 Print</button>
-            <button class="st-btn st-btn-danger" style="padding:6px 10px" data-del="${esc(o.id)}">Delete</button>
-          </td>
-        </tr>`).join(""):`<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:32px">No orders match your filter.</td></tr>`}
-      </table>
-    </div>`;
-}
-function exportOrdersCSV(){
-  if(!orders.length)return showToast("No orders to export");
-  const rows=[["Order #","Table","Date","Status","Payment","Items","Total (Rs.)","Note"]];
-  [...orders].sort((a,b)=>b.createdAt-a.createdAt).forEach(o=>{
-    rows.push([
-      o.no,o.table,new Date(o.createdAt).toISOString(),o.status,o.pay||"Cash",
-      o.items.map(i=>`${i.qty}x ${i.name}${i.sz?" ("+i.sz+")":""}`).join(" | "),
-      o.total,o.note||""
-    ]);
-  });
-  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
-  a.download=`crispy-house-orders-${new Date().toISOString().slice(0,10)}.csv`;
-  a.click();showToast("CSV exported!");
-}
-
-async function renderAdmMenu(){
-  let st={};try{st=await Store.state();liveState=st||{};}catch(e){}
-  const soldCnt=menu.filter(m=>(st[m.id]||{}).off).length;
-  let items=[...menu];
-  if(admMenuCat!=="all")items=items.filter(m=>m.cat===admMenuCat);
-  if(admMenuSearch){const q=admMenuSearch.toLowerCase();items=items.filter(m=>m.name.toLowerCase().includes(q)||m.cat.includes(q));}
-
-  $("admMenu").innerHTML=`
-    <div class="adm-h">
-      <div class="adm-h-left">
-        <span>Menu Control <small>${menu.length-soldCnt} available · ${soldCnt} sold out</small></span>
-        <input class="k-search" placeholder="Search item..." value="${esc(admMenuSearch)}" oninput="admMenuSearch=this.value;renderAdmMenu()"/>
-        <select class="sort-sel" style="padding:7px 12px;font-size:.78rem" onchange="admMenuCat=this.value;renderAdmMenu()">
-          ${CATS.map(c=>`<option value="${c.id}" ${admMenuCat===c.id?"selected":""}>${c.en}</option>`).join("")}
-        </select>
-      </div>
-      <small>Changes sync to customers' phones within seconds</small>
-    </div>
-    <div class="adm-wrap">
-      <table class="adm-tbl">
-        <tr><th></th><th>Item</th><th>Category</th><th>Live Price (Rs.)</th><th>Availability</th></tr>
-        ${items.map(m=>{
-          const x=st[m.id]||{};
-          const priceCell=m.sizes
-            ?`<div class="adm-size-grid">${m.baseSizes.map(bs=>{
-                const val=(x.sizes&&x.sizes[bs.l]>0)?x.sizes[bs.l]:bs.p;
-                return `<label class="adm-size-field">${esc(bs.l)} <input type="number" min="0" value="${val}" data-size-id="${m.id}" data-size-lbl="${esc(bs.l)}"></label>`;
-              }).join("")}</div>`
-            :`<input class="adm-in" type="number" min="0" value="${x.price>0?x.price:m.base}" data-price="${m.id}">`;
-          return `<tr>
-            <td style="width:56px"><img class="adm-thumb" src="${m.img}" alt="" onerror="imgFail(this,'${m.cat}')"/></td>
-            <td><strong>${esc(m.name)}</strong>${m.badge?` <span class="pay-chip">${esc(m.badge)}</span>`:""}</td>
-            <td style="text-transform:capitalize;color:var(--muted)">${esc(m.cat)}</td>
-            <td>${priceCell}</td>
-            <td>
-              <label class="sw">
-                <input type="checkbox" data-off="${m.id}" ${x.off?"":"checked"}>
-                <span class="sw-track"></span>
-                <span>${x.off?"Sold out":"Available"}</span>
-              </label>
-            </td>
-          </tr>`;
-        }).join("")}
-      </table>
-    </div>`;
-}
-$("admMenu").addEventListener("change",async e=>{
-  const t=e.target;
-  try{
-    if(t.dataset.off){
-      await Store.setState(t.dataset.off,{off:!t.checked});
-      liveState[t.dataset.off]=Object.assign(liveState[t.dataset.off]||{},{off:!t.checked});
-      t.nextElementSibling.nextElementSibling.textContent=t.checked?"Available":"Sold out";
-    }else if(t.dataset.price){
-      const val=Math.max(0,+t.value||0);
-      await Store.setState(t.dataset.price,{price:val});
-      liveState[t.dataset.price]=Object.assign(liveState[t.dataset.price]||{},{price:val});
-    }else if(t.dataset.sizeId){
-      const id=t.dataset.sizeId,lbl=t.dataset.sizeLbl,val=Math.max(0,+t.value||0);
-      const cur=(liveState[id]&&liveState[id].sizes)||{};
-      const updated=Object.assign({},cur,{[lbl]:val});
-      await Store.setState(id,{sizes:updated});
-      liveState[id]=Object.assign(liveState[id]||{},{sizes:updated});
-    }else return;
-    stateSig="";showToast("✓ Saved live");
-  }catch(err){
-    console.error("Menu save failed:",err);
-    showToast(`Save failed (${err&&err.message?err.message:"check Firebase rules"})`);
-  }
-});
-
-function renderAdmQR(){
-  const base=location.origin+location.pathname,local=location.protocol==="file:";
-  $("admQR").innerHTML=`
-    <div class="adm-h">
-      <div class="adm-h-left">
-        <span>Table QR Codes <small>(${CONFIG.tables} tables)</small></span>
-        <button class="st-btn ${qrMode==="grid"?"active":""}" onclick="qrMode='grid';renderAdmQR()">Compact Sheet</button>
-        <button class="st-btn ${qrMode==="tent"?"active":""}" onclick="qrMode='tent';renderAdmQR()">Table Cards</button>
-      </div>
-      <button class="btn-gold" style="padding:10px 20px;font-size:.82rem" onclick="window.print()">🖨 Print QR Sheet</button>
-    </div>
-    <p class="adm-note">${local?"⚠ Open this page from your live website URL before printing so the QR codes point to the right web address. ":""}Place one card on each table. These QR codes use the exact same security key format as your existing codes — all previously printed codes remain valid.</p>
-    <div class="qr-grid ${qrMode==="tent"?"tent":""}">
-      ${Array.from({length:CONFIG.tables},(_,i)=>`
-        <div class="qr-card">
-          <div class="qr-brand">CRISPY <span>HOUSE</span></div>
-          <div class="qr-box" data-u="${esc(base)}?table=${i+1}&k=${tableKey(i+1)}"></div>
-          <strong>Table ${i+1}</strong>
-          <small>Scan to View Menu &amp; Order</small>
-        </div>`).join("")}
-    </div>`;
-  const sz=qrMode==="tent"?185:140;
-  document.querySelectorAll(".qr-box").forEach(b=>{
-    try{new QRCode(b,{text:b.dataset.u,width:sz,height:sz,colorDark:"#0A0A0A",colorLight:"#FFFFFF"});}
-    catch(e){b.textContent="QR unavailable";}
-  });
-}
-
-document.addEventListener("click",async e=>{
-  const d=e.target.closest("[data-del],[data-clear]");if(!d)return;
-  const ids=d.dataset.del?[d.dataset.del]:orders.filter(o=>["served","cancelled"].includes(o.status)).map(o=>o.id);
-  if(!ids.length)return showToast("No matching orders to delete");
-  if(!confirm(`Permanently delete ${ids.length} order(s)?`))return;
-  try{
-    await Promise.all(ids.map(id=>Store.del(id)));
-    orders=orders.filter(o=>!ids.includes(o.id));
-    renderAdmOrders();renderStaff();showToast("Deleted");
-  }catch(err){showToast("Delete failed");}
-});
 
 // ══════════════════════════════════════════════════
 // UI UTILITIES (Scroll, Reveal, Counters, Keyboard, Toast)
