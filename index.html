@@ -1764,6 +1764,7 @@ const CONFIG={
   tables:30,                    // number of tables
   tableSecret:"imtungtung", // matches your Crispy House Kitchen desktop app QR secret
   firebaseUrl:"https://crispy-house-b5ce2-default-rtdb.firebaseio.com",
+  firebaseApiKey:"AIzaSyBj5VFHyFu6LzgmTBUO8tVLGZ_cFjuT5_c", // Firebase Web API Key for silent Anonymous Auth
   whatsapp:"923055472929"
 };
 
@@ -1848,8 +1849,45 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const API=(CONFIG.firebaseUrl||"").replace(/\/+$/,""),CLOUD=!!API,LSK="ch_orders_v1";
 const lsAll=()=>lsJ(LSK,{});
 const lsSave=o=>lsSet(LSK,o);
+const FB_KEY=(CONFIG.firebaseApiKey||"").trim();
+const FB_AUTH_LS="ch_fb_anon_v1";
+let fbAuth=lsJ(FB_AUTH_LS,null),fbAuthPromise=null;
+async function ensureAnonAuth(){
+  if(!FB_KEY)return null;
+  if(fbAuth&&fbAuth.idToken&&fbAuth.expiresAt>Date.now()+60000)return fbAuth;
+  if(fbAuthPromise)return fbAuthPromise;
+  fbAuthPromise=(async()=>{
+    try{
+      let d=null;
+      if(fbAuth&&fbAuth.refreshToken){
+        const rr=await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(FB_KEY)}`,{
+          method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},
+          body:`grant_type=refresh_token&refresh_token=${encodeURIComponent(fbAuth.refreshToken)}`
+        });
+        if(rr.ok){
+          const j=await rr.json();
+          d={uid:j.user_id,idToken:j.id_token,refreshToken:j.refresh_token,expiresAt:Date.now()+(Number(j.expires_in)||3600)*1000};
+        }
+      }
+      if(!d){
+        const sr=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(FB_KEY)}`,{
+          method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({returnSecureToken:true})
+        });
+        if(!sr.ok)throw new Error("Anonymous sign-in failed ("+sr.status+")");
+        const j=await sr.json();
+        d={uid:j.localId,idToken:j.idToken,refreshToken:j.refreshToken,expiresAt:Date.now()+(Number(j.expiresIn)||3600)*1000};
+      }
+      fbAuth=d;lsSet(FB_AUTH_LS,d);return d;
+    }finally{fbAuthPromise=null;}
+  })();
+  return fbAuthPromise;
+}
 async function rq(path,method,body){
-  const r=await fetch(`${API}/${path}.json`,{method,cache:"no-store",headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+  const needsAuth=!!FB_KEY&&path!=="state";
+  const auth=needsAuth?await ensureAnonAuth():null;
+  const qs=auth&&auth.idToken?`?auth=${encodeURIComponent(auth.idToken)}`:"";
+  const r=await fetch(`${API}/${path}.json${qs}`,{method,cache:"no-store",headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
   if(!r.ok){
     let msg=String(r.status);
     try{const j=await r.json();if(j&&j.error)msg+=" — "+j.error;}catch(e){}
@@ -2448,6 +2486,7 @@ async function placeOrder(){
   repriceCart();
   placing=true;const btn=$("orderBtn");btn.disabled=true;btn.textContent="Sending order...";
   const now=Date.now();
+  const anon=FB_KEY?await ensureAnonAuth().catch(()=>null):null;
   const o={
     id:now.toString(36)+Math.random().toString(36).slice(2,6),
     no:String(Math.floor(now/1000)%10000).padStart(4,"0"),
@@ -2458,6 +2497,7 @@ async function placeOrder(){
     note:$("cartNote").value.trim().slice(0,200),
     status:"new",createdAt:now,updatedAt:now
   };
+  if(anon&&anon.uid)o.customerUid=anon.uid;
   try{
     await Store.put(o);
     lsSet("ch_mine",[o.id,...myIds()].slice(0,15));
